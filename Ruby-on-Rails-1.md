@@ -7,6 +7,7 @@
 * app/views/home/top.html.erbが生成される。（ビュー）  
 * app/controllers/home_controller.rbが生成される。（コントローラ）
 * config/routes.rbにURLとコントローラ名#アクションが記載される。（ルーティング）
+* app/assets/stylesheets/home.scssが生成される。（CSS）
 ### ４．Railsでページを表示するのに必要なもの
 ページが表示されるまでに、ルーティング→コントローラ→ビューの順で処理される。
 ***
@@ -41,4 +42,20 @@ Rails.application.routes.draw do
   get "top" => "home#top"
   get "about" => "home#about"
 end
+```
+### ５．CSS
+app/assets/stylesheetsフォルダに入っている。  
+```css
+* {
+  box-sizing: border-box;
+}
+
+html {
+  font: 100%/1.5 'Avenir Next', 'Hiragino Sans', sans-serif;
+  line-height: 1.7;
+  letter-spacing: 1px;
+}
+・
+・
+・
 ```
