@@ -1,7 +1,42 @@
 ### １．Railsアプリケーションの作成
-`> rails new アプリケーション名`
+```
+> rails new アプリケーション名
+```
+Railsコマンド：http://railsdoc.com/rails
 ### ２．サーバー起動
-`> rails server`
+```
+> ip a
+> rails server -b IPアドレス -d
+```
+停止する場合はkillコマンドを使う。  
+```
+> ps aux | grep puma
+> kill -9 プロセス番号
+```
+ログはlog/development.logに出る。
+### ３．scaffold（雛形作成）
+```
+> rails g scaffold Memo title:string body:text
+> rails db:migrate
+```
+### ４．フォルダ構成
+```
+app
+    assets
+        config
+        images
+        stylesheets
+    controllers  モデルとビューを繋ぐ
+    models       データ
+    views        画面
+config
+db
+```
+### ５．モデルの作成
+```
+rails g model Post title:string body:text
+rails db:migrate
+```
 ### ３．トップページの生成
 `> rails generate controller home top`  
 * app/views/home/top.html.erbが生成される。（ビュー）  
