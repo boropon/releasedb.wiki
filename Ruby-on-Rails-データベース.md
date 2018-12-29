@@ -20,6 +20,8 @@ rails db:migrate
 tweet_app $ rails console
 post1 = Post.new(content: "今日からProgateでRailsの勉強するよー！")
 post1.save
+または
+Post.create(content: "今日からProgateでRailsの勉強するよー！")
 ```
 
 先頭データの取り出し
@@ -34,4 +36,28 @@ post.content
 tweet_app $ rails console
 posts = Post.all
 posts[0].content
+```
+
+### ４．データベースへのアクセス
+```
+rails db
+.tables
+select * from テーブル名
+.quit
+```
+### ５．初期データの設定
+初期データはdb/seeds.rbに記載する。
+```ruby
+例えば
+5.times do |i|
+  Post.create(title: "title #{i}", body: "body #{i}")
+end
+```
+初期データのDBへの入力
+```
+rails db:seed
+```
+### ６．データベースの作り直し
+```
+rails db:migrate:reset
 ```
