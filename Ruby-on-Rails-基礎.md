@@ -160,3 +160,44 @@ end
       </div>
     <% end %>
 ```
+### ７．rails console
+以下のコマンドで起動できる、irbみたいな感じ。
+```
+rails console
+```
+
+### ８．レイアウト
+共通のHTMLを書いておく。  
+views/layoutsフォルダにある。
+```html
+<html>
+  <head>
+    <title>TweetApp</title>
+    <%= csrf_meta_tags %>
+
+    <%= stylesheet_link_tag    'application', media: 'all', 'data-turbolinks-track': 'reload' %>
+    <%= javascript_include_tag 'application', 'data-turbolinks-track': 'reload' %>
+  </head>
+
+  <body>
+    <!-- ここにヘッダーを書いてください -->
+    <header>
+      <div class="header-logo">
+        <a href="/">TweetApp</a>
+      </div>
+      <ul class="header-menus">
+        <li>
+         <a href="/about">TweetAppとは</a>
+        </li>
+      </ul>
+    </header>
+    <!-- 各ビューファイルは以下のyieldに代入され、application.html.erbの一部となる -->
+    <%= yield %>
+  </body>
+</html>
+```
+### ９．link_toメソッド
+<a>タグの代わりに、link_toでリンクの挿入が可能。
+```html
+<%= link_to("TweetAppとは", "/about") %>
+```
