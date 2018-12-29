@@ -40,6 +40,7 @@ end
 ```ruby
 Rails.application.routes.draw do
   get "top" => "home#top"
+  get "/" => "home#top"　　←後ろに/〇〇がないURLに対応するルーティング
   get "about" => "home#about"
 end
 ```
@@ -60,3 +61,54 @@ html {
 ・
 ```
 ### ５．画像の表示
+publicフォルダに置くと、画像名だけで画像を表示できる。
+```css
+.top-main {
+  padding: 200px 0 100px;
+  text-align: center;
+  position: absolute;
+  top: 0;
+  width: 100%;
+  height: auto;
+  min-height: 100%;
+  color: white;
+  background-color: #3ecdc6;
+  background-repeat: no-repeat;
+  background-position: center 50%;
+  background-size: cover;
+  background-image: url("/top.jpg");　　←スラッシュが必須
+}
+```
+```html
+<header>
+  <div class="header-logo">
+    TweetApp
+  </div>
+  <ul class="header-menus">
+    <li>TweetAppとは</li>
+  </ul>
+</header>
+<div class="about-main">
+  <h2>TweetAppとは</h2>
+  <p>
+    SNSサービスです。
+    近況やつぶやきを投稿し、他のユーザーと楽しくコミュニケーションできます。
+  </p>
+  <!--画像のコードを貼り付けてください-->
+  <img class="about-img" src="/tweets.png">　　←スラッシュが必須
+</div>
+```
+### ５．リンクの作り方
+<a>タグでテキストを囲み、href=""の中にURL部分を記載する。
+```html
+<header>
+  <div class="header-logo">
+    <a href="/">TweetApp</a>
+  </div>
+  <ul class="header-menus">
+    <li>
+      <a href="/about">TweetAppとは</a>
+    </li>
+  </ul>
+</header>
+```
