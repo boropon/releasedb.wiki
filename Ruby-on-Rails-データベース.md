@@ -40,10 +40,10 @@ posts[0].content
 
 ### ４．データベースへのアクセス
 ```
-rails db
-.tables
-select * from テーブル名
-.quit
+rails db                   # データーベースへの接続
+.tables                    # テーブル一覧表示
+select * from テーブル名    # テーブルの中身を確認
+.quit                      # 終了
 ```
 ### ５．初期データの設定
 初期データはdb/seeds.rbに記載する。
@@ -53,11 +53,11 @@ select * from テーブル名
   Post.create(title: "title #{i}", body: "body #{i}")
 end
 ```
-初期データのDBへの入力
-```
-rails db:seed
-```
 ### ６．データベースの作り直し
 ```
 rails db:migrate:reset
+```
+初期データのDBへの入力
+```
+rails db:seed
 ```
