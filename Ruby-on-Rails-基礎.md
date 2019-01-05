@@ -1,3 +1,10 @@
+### ０．概要
+Ruby on RailsはRubyで書かれたWebアプリケーションフレームワーク。  
+ざっくりとは、以下の流れでWebページの処理が行われる。
+1. ルーティング（Rubyコード）でURLとコントローラメソッドの関連付けをする
+2. コントローラメソッド（Rubyコード）でデータベースを操作する
+3. ビュー（HTML）でコントローラメソッドの処理結果を表示する
+
 ### １．Railsアプリケーションの作成
 ```
 > rails new アプリケーション名
@@ -33,16 +40,96 @@ config
 db
 ```
 ### ５．モデルの作成
+名前は単数形にする。  
+詳細は[こちら](https://github.com/boropon/releasedb/wiki/Ruby-on-Rails-データベース)
 ```
-rails g model Post title:string body:text
-rails db:migrate
+> rails g model Post title:string body:text
+> rails db:migrate
+```
+### ６．コントローラの作成
+名前は複数形にする。
+```
+> rails g controller Posts
+```
+* app/controllers/xxx_controller.rbが生成される。（コントローラ）
+* app/assets/stylesheets/xxx.scssが生成される。（CSS）
+
+コントローラ作成時にアクションまで指定すると、以下も生成される。
+* app/views/home/xxx.html.erbが生成される。（ビュー） 
+* config/routes.rbにURLとコントローラ名#アクションが記載される。（ルーティング）
+### ７．ルーティングの設定
+URLとコントローラのメソッドを関連付ける。  
+config/routes.rbに記載する。  
+```ruby
+# 一括設定
+Rails.application.routes.draw do
+  resources :posts
+end
+```
+```ruby
+# 細かく設定
+Rails.application.routes.draw do
+  get "top" => "home#top"
+  get "/" => "home#top"　　←ルートに対するルーティング
+  root 'home#top'         ←ルートに対するルーティングはこれでも可
+  get "about" => "home#about"
+end
+```
+ルーティングの確認
+```
+> rails routes
+```
+### ８．コントローラの設定
+app/controllers/xxxx_controller.rbに記載する。
+```ruby
+class PostController < ApplicationController
+  def index
+    @posts = Post.all.order(created_at: 'desc')
+  end
+end
+```
+### ９．ビューの作成
+app/views/xxx/アクション.html.erbを作成する。  
+<% %>で囲むとRubyコードを埋め込むことができる。  
+<%= %>で囲むと値の表示が可能。
+```html
+何かHTML
+<ul>
+<% @posts.each do |post| %>
+<li><%= post.title %></li>
+<% end %>
+</ul>>
+何かHTML
+```
+app/views/layouts/application.html.erbにアプリ全体のテンプレートが記載されている。  
+### １０．CSSの設定
+app/assets/stylesheets/application.cssにアプリ全体のスタイルが記載されている。
+```css
+.container {
+  width: 400px;
+  margin: 20px auto;
+}
+body {
+  font-family: Verdana, sans-serif;
+  font-size: 14px;
+}
+h2 {
+  font-size: 16px;
+  padding-bottom: 10px;
+  margin-bottom: 15px;
+  border-bottom: 1px solid #ddd;
+}
+ul > li {
+  margin-bottom: 5px;
+}
+```
+### １１．link_to
+
+```
 ```
 ### ３．トップページの生成
 `> rails generate controller home top`  
-* app/views/home/top.html.erbが生成される。（ビュー）  
-* app/controllers/home_controller.rbが生成される。（コントローラ）
-* config/routes.rbにURLとコントローラ名#アクションが記載される。（ルーティング）
-* app/assets/stylesheets/home.scssが生成される。（CSS）
+
 ### ４．Railsでページを表示するのに必要なもの
 ページが表示されるまでに、ルーティング→コントローラ→ビューの順で処理される。
 ***
@@ -71,14 +158,7 @@ class HomeController < ApplicationController
   end
 end
 ```
-ルーティング
-```ruby
-Rails.application.routes.draw do
-  get "top" => "home#top"
-  get "/" => "home#top"　　←後ろに/〇〇がないURLに対応するルーティング
-  get "about" => "home#about"
-end
-```
+
 ### ５．CSS
 app/assets/stylesheetsフォルダに入っている。  
 ```css
