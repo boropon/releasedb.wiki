@@ -80,11 +80,16 @@ end
 > rails routes
 ```
 ### ８．コントローラの設定
-app/controllers/xxxx_controller.rbに記載する。
+app/controllers/xxxx_controller.rbに記載する。  
+Active Recordを勉強しておいた方がいい。
 ```ruby
 class PostController < ApplicationController
   def index
     @posts = Post.all.order(created_at: 'desc')
+  end
+
+  def show
+    @posts = Post.find(params[:id])
   end
 end
 ```
@@ -93,13 +98,19 @@ app/views/xxx/アクション.html.erbを作成する。
 <% %>で囲むとRubyコードを埋め込むことができる。  
 <%= %>で囲むと値の表示が可能。
 ```html
-何かHTML
+～～～省略～～～
 <ul>
 <% @posts.each do |post| %>
 <li><%= post.title %></li>
 <% end %>
 </ul>>
-何かHTML
+～～～省略～～～
+```
+```html
+～～～省略～～～
+<h2><%= @post.title %></h2>
+<p><%= @post.body %></p>
+～～～省略～～～
 ```
 app/views/layouts/application.html.erbにアプリ全体のテンプレートが記載されている。  
 ### １０．CSSの設定
@@ -124,9 +135,49 @@ ul > li {
 }
 ```
 ### １１．link_to
+link_toヘルパーでリンクを簡単に貼れる。
+```html
+<% @posts.each do |post| %>
+<li>
+<%= link_to post.title, post_path(post)>
+</li>
+<% end %>
+```
+### １２．画像の埋め込み
+app/assets/imagesに画像ファイルを置く。
+```html
+<%= image_tag 'xxx.png', class: 'xxx' %>
+<%= link_to image_tag('xxx.png', class: 'xxx', root_path) %>
+```
+### １３．form_for
+form_forヘルパーでフォームを作成する。
+```html
+<%= form_for :post, url: posts_path do |f| %>
+<p>
+<%= f.text_field :title, placeholder: 'enter title' %>
+</p>
+<p>
+<%= f.text_area :body, placeholder: 'enter body text' %>
+</p>
+<p>
+<%= f.submit %>
+</p>
+<% end %>
+```
+### １４．ストロングパラメータ
+DBに入れる値を制限して、不正なパラメータ入力を防ぐ。
+```
+def create
+  @post = Post.new(post_params)
+  @post.save
+  redirect_to posts_path
+end
+private
+  def post_params
+    params.require(:post).permit(:title, :body)
+  end
+```
 
-```
-```
 ### ３．トップページの生成
 `> rails generate controller home top`  
 
